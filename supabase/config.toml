@@ -1,0 +1,24 @@
+project_id = "amplivo"
+
+[auth]
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/**"]
+
+[auth.email]
+enable_confirmations = true
+
+# Chamadas pelo Mercado Pago e pelo agendador: autenticadas por assinatura própria, não por JWT.
+[functions.mp-webhook]
+verify_jwt = false
+[functions.send-messages]
+verify_jwt = false
+
+# Validam a sessão dentro da função (auth.getUser).
+[functions.checkout]
+verify_jwt = false
+[functions.pay-invoice]
+verify_jwt = false
+[functions.update-card]
+verify_jwt = false
+[functions.manage-subscription]
+verify_jwt = false

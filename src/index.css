@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #0c1030;
+  --color-body: #454b66;
+  --color-muted: #636a85;
+  --color-line: #e1e4ee;
+  --color-surface: #f4f5fa;
+  --color-page: #ffffff;
+  --color-card: #ffffff;
+  /* Escuro nos dois modos: menu lateral e seção do painel. */
+  --color-night: #0c1030;
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-second: var(--second);
+  --color-on-second: var(--on-second);
+  /* A cor da marca como texto ou traço: no modo escuro clareia para continuar legível. */
+  --color-accent-text: var(--accent-text);
+  --text-color-accent: var(--accent-text);
+  --border-color-accent: var(--accent-text);
+  --ring-color-accent: var(--accent-text);
+  --color-tint: color-mix(in srgb, var(--accent) 9%, white);
+  --color-tint-2: color-mix(in srgb, var(--accent) 17%, white);
+  --color-tint-3: color-mix(in srgb, var(--accent) 30%, white);
+  --color-good: #0f7a4d;
+  --color-warn: #975a0b;
+  --color-bad: #c0282d;
+  --radius-md: 9px;
+  --radius-lg: 10px;
+  --shadow-card: 0 1px 2px rgb(12 16 48 / 0.04), 0 6px 20px -12px rgb(12 16 48 / 0.1);
+  --shadow-pop: 0 12px 32px -8px rgb(11 18 32 / 0.18);
+}
+
+:root { --accent: #2b3fe0; --on-accent: #fff; --second: #ff7a59; --on-second: #0c1030; --accent-text: var(--accent); color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --accent-text: color-mix(in oklab, var(--accent) 52%, white);
+  --color-ink: #f1f2f5;
+  --color-body: #babdc7;
+  --color-muted: #969aa6;
+  --color-line: #2e3139;
+  --color-page: #111215;
+  --color-surface: #17181c;
+  --color-card: #1f2126;
+  --color-night: #0a0b0d;
+  --color-tint: color-mix(in srgb, var(--accent) 14%, #17181c);
+  --color-tint-2: color-mix(in srgb, var(--accent) 27%, #17181c);
+  --color-tint-3: color-mix(in srgb, var(--accent) 42%, #17181c);
+  --color-good: #54cd98;
+  --color-warn: #eab05a;
+  --color-bad: #ff8589;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-pop: 0 14px 36px -8px rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-page font-sans text-ink antialiased; font-size: 15px; line-height: 1.55; }
+  h1, h2, h3 { @apply font-semibold text-balance; letter-spacing: -0.025em; line-height: 1.12; }
+  button, summary, [role="button"], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
+  dialog::backdrop { background: rgb(6 9 24 / 0.55); }
+  dialog[open] { animation: rise 0.18s ease-out; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer utilities {
+  .tnum { font-variant-numeric: tabular-nums; }
+  /* Títulos: a mesma família, mais estreita e mais firme. */
+  .display { font-stretch: 92%; font-weight: 620; letter-spacing: -0.022em; line-height: 1.05; }
+  .animate-grow { transform-origin: bottom; animation: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  /* Rola uma página alta dentro da moldura (o pai tem container-type: size), no máximo 2,5 telas. */
+  .animate-pan { animation: pan 9s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+  .animate-rise { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
+@keyframes grow { from { transform: scaleY(0.04); } }
+@keyframes pan { 0%, 14% { transform: none; } 86%, 100% { transform: translateY(clamp(-250cqh, 100cqh - 100%, 0px)); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-grow, .animate-rise, .animate-pan { animation: none !important; }
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
